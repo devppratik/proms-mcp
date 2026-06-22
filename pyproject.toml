@@ -67,7 +67,10 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
-ignore = ["E501"]  # Line too long (handled by formatter)
+ignore = [
+    "E501",    # Line too long (handled by formatter)
+    "RUF076",  # pytest-fixture-autouse (https://github.com/astral-sh/ruff/issues/26178)
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
